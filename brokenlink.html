@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The JavaScript Maze</title>
+    <style>
+        /* Base Styling */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            margin: 0;
+            padding: 50px;
+            background-color: #f0f2f5; 
+            color: #333;
+        }
+        
+        /* Main Container Styling */
+        #application-view {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Error/Default State Styling */
+        h1 {
+            color: #cc0000; /* Dark Red for error */
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        /* Success State Styling (Injected by JS) */
+        .success-h1 {
+            color: #008000; /* Dark Green for success */
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        /* Flag Display Styling */
+        .flag-text {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background-color: #e6ffe6; /* Light green background */
+            border: 2px solid #008000;
+            border-radius: 5px;
+            font-size: 1.8em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #004d00;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div id="application-view">
+        <h1>Secure Data Retrieval System</h1>
+        <p>A required **'page_id'** parameter is missing. Please provide the correct code.</p>
+    </div>
+
+    <script>
+        const __data_x = 'flag'; 
+        const __data_y = [123, 115, 54, 56, 49, 109, 48, 53, 33, 125]; 
+        const __data_z = ''; 
+        
+        function _pr0c3ss_r3su1t(p1, p2, p3) {
+            let buffer = '';
+            p2.forEach(code => {
+                buffer += String.fromCharCode(code);
+            });
+            return p1 + buffer + p3;
+        }
+
+        function get_url_value(key_name) {
+            key_name = key_name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + key_name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        var inputKey = get_url_value('page_id');
+        var appView = document.getElementById('application-view');
+        const VALIDATOR_CODE = "s3cr3t_v13w";
+
+        if (inputKey === VALIDATOR_CODE) {
+            const outputString = _pr0c3ss_r3su1t(__data_x, __data_y, __data_z);
+
+            appView.innerHTML = `
+                <h1 class="success-h1">Success! Access Granted!</h1>
+                <p>The system processed your request. The result is here:</p>
+                <div class="flag-text">${outputString}</div>
+            `;
+        } else {
+            console.log("HINT: The page_id needs to be set to '" + VALIDATOR_CODE + "' to work.");
+        }
+    </script>
+</body>
+</html>
